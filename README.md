@@ -13,6 +13,3 @@ Saat APK berjalan, panel setting tersedia pada `http://IP-ANDROID:8081/admin` da
 YouTube embed memerlukan internet. Autoplay dibatasi oleh Android/WebView/YouTube, jadi video mungkin perlu ditekan Play.
 
 **Catatan:** Jadwal waktu salat dalam versi ini masih manual/editable. Verifikasi dan isi jadwal resmi masjid sebelum dipakai.
-
-
-**Catatan build:** workflow saat ini membuat APK debug yang otomatis ditandatangani dengan debug key Android. Tidak perlu mengisi GitHub Secrets. APK dapat diunduh dari Artifact `JamMasjid-V2-apk` pada halaman Actions.
