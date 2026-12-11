@@ -35,6 +35,10 @@
     photoIds: [],
     serverPhotos: [],
     logo: '',
+    barangTinggal: '',
+    barangInfo: '',
+    kehilanganList: '',
+    kehilanganInfo: '',
     pengajianTanggal: '',
     pengajianJam: '',
     pengajianPenceramah: '',
@@ -512,6 +516,35 @@
       });
     }
 
+    // Slide Barang Ketinggalan
+    const barangList = String(cfg.barangTinggal || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    if (barangList.length) {
+      slides.push({
+        badge: 'BARANG KETINGGALAN',
+        html: `
+          <div class="barang-wrap">
+            <ul class="barang-list">${barangList.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+            ${cfg.barangInfo ? `<div class="barang-info">ℹ️ ${esc(cfg.barangInfo)}</div>` : ''}
+          </div>
+        `
+      });
+    }
+
+    // Slide Barang Kehilangan (jamaah mencari barang)
+    const kehilanganItems = String(cfg.kehilanganList || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    if (kehilanganItems.length) {
+      slides.push({
+        badge: 'BARANG KEHILANGAN',
+        html: `
+          <div class="barang-wrap kehilangan">
+            <div class="barang-info">Jamaah kehilangan barang berikut. Mohon info jika menemukan.</div>
+            <ul class="barang-list">${kehilanganItems.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
+            ${cfg.kehilanganInfo ? `<div class="barang-info">📞 ${esc(cfg.kehilanganInfo)}</div>` : ''}
+          </div>
+        `
+      });
+    }
+
     if (cfg.announcement && cfg.announcement.trim()) {
       slides.push({
         badge: 'PENGUMUMAN MASJID',
@@ -821,6 +854,10 @@
     el('pengajianJam').value = cfg.pengajianJam || '';
     el('pengajianPenceramah').value = cfg.pengajianPenceramah || '';
     el('pengajianTema').value = cfg.pengajianTema || '';
+    el('barangTinggal').value = cfg.barangTinggal || '';
+    el('barangInfo').value = cfg.barangInfo || '';
+    el('kehilanganList').value = cfg.kehilanganList || '';
+    el('kehilanganInfo').value = cfg.kehilanganInfo || '';
     updateLogoFotoPreview();
 
     const count = totalSavedPhotoCount();
@@ -1031,6 +1068,10 @@
         report: el('reportInput').value,
         message: el('message').value,
         logo: pendingLogo !== undefined ? pendingLogo : (cfg.logo || ''),
+        barangTinggal: el('barangTinggal').value,
+        barangInfo: el('barangInfo').value.trim(),
+        kehilanganList: el('kehilanganList').value,
+        kehilanganInfo: el('kehilanganInfo').value.trim(),
         pengajianTanggal: el('pengajianTanggal').value,
         pengajianJam: el('pengajianJam').value.trim(),
         pengajianPenceramah: el('pengajianPenceramah').value.trim(),

@@ -347,6 +347,26 @@
         <div id="fotoStatus" class="status-box">Slide tampil di mode "Slide Informasi" / "Otomatis" dan hilang sendiri setelah tanggalnya lewat. Tekan "SIMPAN & TERAPKAN KE TV" di bagian bawah.</div>
       </div>
 
+      <!-- BARANG KETINGGALAN -->
+      <div class="card">
+        <h2>Pengumuman Barang Ketinggalan</h2>
+        <label for="barangTinggal">Daftar Barang (satu barang per baris)</label>
+        <textarea id="barangTinggal" placeholder="Dompet hitam di saf depan&#10;Kunci motor Honda&#10;Mukena warna putih"></textarea>
+        <label for="barangInfo">Info Pengambilan (opsional)</label>
+        <input id="barangInfo" type="text" placeholder="Silakan ambil di sekretariat / hubungi pengurus" />
+        <div class="status-box">Kosongkan daftar barang untuk menyembunyikan slide ini. Tekan "SIMPAN & TERAPKAN KE TV" di bagian bawah.</div>
+      </div>
+
+      <!-- BARANG KEHILANGAN -->
+      <div class="card">
+        <h2>Pengumuman Barang Kehilangan</h2>
+        <label for="kehilanganList">Daftar Barang yang Dicari (satu barang per baris)</label>
+        <textarea id="kehilanganList" placeholder="Dompet coklat, hilang sekitar waktu Isya&#10;Kunci mobil Avanza"></textarea>
+        <label for="kehilanganInfo">Kontak Pemilik / Pengurus (opsional)</label>
+        <input id="kehilanganInfo" type="text" placeholder="Hubungi Bapak ... 08xx-xxxx-xxxx" />
+        <div class="status-box">Berbeda dengan "Barang Ketinggalan" (barang yang ditemukan pengurus). Kosongkan daftar untuk menyembunyikan slide ini, lalu tekan "SIMPAN & TERAPKAN KE TV".</div>
+      </div>
+
       <!-- PENGUMUMAN & RUNNING TEXT -->
       <div class="card">
         <h2>6. Pengumuman, Laporan & Teks Berjalan</h2>
@@ -541,6 +561,10 @@ Masukkan PIN Pairing dari layar TV lalu klik Hubungkan & Pairing.`;
       el('pengajianJam').value = cfg.pengajianJam || '';
       el('pengajianPenceramah').value = cfg.pengajianPenceramah || '';
       el('pengajianTema').value = cfg.pengajianTema || '';
+      el('barangTinggal').value = cfg.barangTinggal || '';
+      el('barangInfo').value = cfg.barangInfo || '';
+      el('kehilanganList').value = cfg.kehilanganList || '';
+      el('kehilanganInfo').value = cfg.kehilanganInfo || '';
       currentLogo = cfg.logo || '';
       currentFoto = cfg.pengajianFoto || '';
       pendingLogo = undefined;
@@ -677,6 +701,10 @@ Masukkan PIN Pairing dari layar TV lalu klik Hubungkan & Pairing.`;
         pengajianPenceramah: el('pengajianPenceramah').value.trim(),
         pengajianTema: el('pengajianTema').value.trim()
       };
+      payload.barangTinggal = el('barangTinggal').value;
+      payload.barangInfo = el('barangInfo').value.trim();
+      payload.kehilanganList = el('kehilanganList').value;
+      payload.kehilanganInfo = el('kehilanganInfo').value.trim();
       // Logo & foto hanya dikirim jika diubah, agar tidak menimpa data yang sudah ada di TV
       if (pendingLogo !== undefined) payload.logo = pendingLogo;
       if (pendingFoto !== undefined) payload.pengajianFoto = pendingFoto;
