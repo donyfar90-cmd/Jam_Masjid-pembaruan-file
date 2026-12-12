@@ -813,3 +813,31 @@ html, body {
 
 /* === Varian slide Barang Kehilangan === */
 .barang-wrap.kehilangan .barang-list li::before { content: "🔍 "; }
+
+/* === Stabilisasi render untuk TV / Android Box (anti-kedip) ===
+   Hanya aturan tambahan; tampilan tetap sama. Efek blur (backdrop-filter) di atas
+   foto layar penuh sangat berat bagi GPU TV box dan bisa membuat seluruh tampilan
+   berkedip. Warna latar kartu sudah semi-gelap, jadi tanpa blur tampilan nyaris sama. */
+.date-bar,
+.info-card {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.date-bar { background: rgba(58, 62, 68, 0.9); }
+.info-card { background: rgba(7, 34, 64, 0.92); }
+
+/* Foto latar dan teks berjalan dijadikan layer sendiri agar tidak digambar ulang tiap frame */
+#background {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ticker-track {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.topbar, .stage-area {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
